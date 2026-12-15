@@ -5,20 +5,13 @@ import { useEffect } from "react";
 
 const SmoothScroll = () => {
   useEffect(() => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-
-    const lenis = new Lenis({ anchors: true });
-    let frame = 0;
-
-    const raf = (time: number) => {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
-    };
-
-    frame = requestAnimationFrame(raf);
+    const lenis = new Lenis({
+      anchors: true,
+      autoRaf: true,
+      respectReducedMotion: process.env.NODE_ENV === "production",
+    });
 
     return () => {
-      cancelAnimationFrame(frame);
       lenis.destroy();
     };
   }, []);

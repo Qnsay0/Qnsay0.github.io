@@ -8,11 +8,15 @@ import TextSlider from "./(sections)/TextSlider";
 import Footer from "./(sections)/Footer";
 export default function Home() {
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig
+      reducedMotion={process.env.NODE_ENV === "production" ? "user" : "never"}
+    >
       <main className="bg-ink ">
         <HomePage />
         <div className="border-y border-white/10 bg-ink py-6 font-display text-[8vw] uppercase leading-none text-mute">
-          <VelocityMarquee baseVelocity={-2}>Frontend Developer -</VelocityMarquee>
+          <VelocityMarquee baseVelocity={-2}>
+            Frontend Developer -
+          </VelocityMarquee>
         </div>
         <Introduction />
         <Education />
