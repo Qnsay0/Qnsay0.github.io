@@ -44,7 +44,7 @@ const MOCKUP: { refString: string; record: RecordType[] }[] = [
     record: [
       {
         span: "Languages",
-        hrefString: "https://developer.mozilla.org",
+        hrefString: "https://language-skills.pl",
         title: "JavaScript, TypeScript, HTML & CSS",
         date: "Daily",
         text: "Semantic markup, modern CSS and type-safe code under every interface I ship.",
