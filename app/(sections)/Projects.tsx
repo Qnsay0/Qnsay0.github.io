@@ -55,6 +55,13 @@ const DATA: PROJECT_DATA[] = [
     href: "https://solvro.pwr.edu.pl/en/portfolio/eventownik/",
     currentStatus: status.WORKING,
   },
+  {
+    title: "Taskly",
+    subtitle: "Frontend @ Backend Developer",
+    tools: ["Next.js", "Tailwind CSS", "shadcn/ui", "Prisma", "PostgresSQL"],
+    href: "https://github.com/Qnsay0/taskly-workspace",
+    currentStatus: status.WORKING,
+  },
 ];
 
 const Projects = () => {
@@ -117,7 +124,7 @@ const ProjectCard = ({
         </div>
         <div className="text-white lg:ml-auto space-y-2 text-sm ">
           <p className="lg:text-right">{subtitle}</p>
-          <ul className="flex flex-row gap-2 text-muted-foreground max-w-xs">
+          <ul className="flex flex-wrap gap-2 justify-start lg:justify-end  text-muted-foreground max-w-xs">
             {tools.map((tool) => (
               <li key={tool}>{tool}</li>
             ))}
