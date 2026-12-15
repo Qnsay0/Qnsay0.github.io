@@ -8,7 +8,7 @@ const SmoothScroll = () => {
     const lenis = new Lenis({
       anchors: true,
       autoRaf: true,
-      respectReducedMotion: process.env.NODE_ENV === "production",
+      respectReducedMotion: false,
     });
 
     return () => {
