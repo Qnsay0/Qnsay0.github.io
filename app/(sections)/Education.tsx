@@ -2,7 +2,12 @@
 import MaxWidthContainer from "@/components/MaxWidthContainer";
 import SectionHeader from "@/components/SectionHeader";
 import { useRef } from "react";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 import { ArrowLeft, ArrowRight, RotateCw, Search, Star } from "lucide-react";
 
 const MOCKUP: { refString: string; record: RecordType[] }[] = [
@@ -12,7 +17,8 @@ const MOCKUP: { refString: string; record: RecordType[] }[] = [
       {
         span: "PWr (W4)",
         hrefString: "https://pwr.edu.pl",
-        title: "Technical Computer Science at Wrocław University of Science and Technology",
+        title:
+          "Technical Computer Science at Wrocław University of Science and Technology",
         date: "2025 – now",
         text: "I'm a second-year engineering student. Alongside classes, I build real projects and I'm a member of the student government at my faculty.",
       },
@@ -25,7 +31,7 @@ const MOCKUP: { refString: string; record: RecordType[] }[] = [
       },
       {
         span: "High School",
-        hrefString: "https://[school].edu.pl",
+        hrefString: "https://sempa.pl",
         title: "I LO im. Stefanii Sempołowskiej in Tarnowskie Góry",
         date: "[2021 – 2025]",
         text: "Advanced math and physics class. This is where I wrote my first lines of code and realised I want to build things for a living.",
@@ -97,26 +103,51 @@ const Education = () => {
     <MaxWidthContainer className="mt-30 px-4">
       <SectionHeader sectionName="Education" index="02" />
       <div className="text-white">
-        <h1 className="mt-16 l text-3xl leading-tight tracking-tight sm:text-5xl lg:text-6xl">What I can build for you</h1>
+        <h1 className="mt-16 l text-3xl leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+          What I can build for you
+        </h1>
       </div>
 
       <div ref={container} className="mt-20">
         {MOCKUP.map((el, index) => {
           const targetScale = 1 - (MOCKUP.length - index) * 0.05;
-          return <Card key={index} records={el.record} index={index} progress={scrollYProgress} range={[index * 0.25, 1]} targetScale={targetScale} hrefString={el.refString} />;
+          return (
+            <Card
+              key={index}
+              records={el.record}
+              index={index}
+              progress={scrollYProgress}
+              range={[index * 0.25, 1]}
+              targetScale={targetScale}
+              hrefString={el.refString}
+            />
+          );
         })}
       </div>
     </MaxWidthContainer>
   );
 };
 
-const Card = ({ index, records, progress, range, targetScale, hrefString }: Card) => {
+const Card = ({
+  index,
+  records,
+  progress,
+  range,
+  targetScale,
+  hrefString,
+}: Card) => {
   const container = useRef(null);
   const scale = useTransform(progress, range, [1, targetScale]);
 
   return (
-    <div ref={container} className="h-screen flex items-center justify-center sticky top-10">
-      <motion.div style={{ scale, top: `calc(-15vh + ${index * 65}px)` }} className="relative flex flex-col md:flex-row w-full max-w-250 min-h-150 h-fit min-h-[min(500px,75vh)] max-h-[85vh] overflow-hidden bg-ink-2 border border-ink-3 rounded-3xl px-4 sm:px-10 py-5 origin-top shadow-xl">
+    <div
+      ref={container}
+      className="h-screen flex items-center justify-center sticky top-10"
+    >
+      <motion.div
+        style={{ scale, top: `calc(-15vh + ${index * 65}px)` }}
+        className="relative flex flex-col md:flex-row w-full max-w-250 min-h-150 h-fit min-h-[min(500px,75vh)] max-h-[85vh] overflow-hidden bg-ink-2 border border-ink-3 rounded-3xl px-4 sm:px-10 py-5 origin-top shadow-xl"
+      >
         <div className="w-full ">
           <header className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-4 text-muted-foreground">
