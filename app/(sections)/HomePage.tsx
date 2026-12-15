@@ -36,8 +36,8 @@ const LINKS = [
 
 const HomePage = () => {
   return (
-    <section className="relative flex min-h-svh flex-col overflow-hidden bg-ink px-4 pt-6 pb-8 sm:px-10 lg:px-14 text-white">
-      <div className="mx-auto flex w-full  flex-1 flex-col">
+    <section className="relative  mx-auto flex min-h-svh w-full max-w-7xl flex-col overflow-hidden bg-ink pt-6 pb-8 text-white px-8 sm:px-0 ">
+      <div className="mx-auto flex w-full flex-1 flex-col">
         <Navbar />
         <Content />
         <Separator className="bg-ink-3" />
@@ -49,7 +49,7 @@ const HomePage = () => {
 
 const HomePageFooter = () => {
   return (
-    <div className="flex flex-col lg:flex-row text-sm justify-between text-muted-foreground w-full mt-5 gap-2">
+    <div className="flex flex-col lg:flex-row text-sm justify-between text-muted-foreground w-full mt-5 gap-2 max-w-7xl">
       <p className="text-muted-foreground max-w-sm">{TEXT.footerText.fisrt} </p>
       <p className="mt-auto text-start lg:text-center">
         {TEXT.footerText.second}
